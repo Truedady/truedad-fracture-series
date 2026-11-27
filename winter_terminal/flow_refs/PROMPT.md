@@ -15,19 +15,22 @@ Winter Terminal «Ледяная лапа» (Ice Paw) — full screen replacemen
 ```
 
 ## Additional Instructions (полная версия)
+Новая картинка с первого до последнего кадра — без перехода и морфинга.
 ```
-Replace the ENTIRE terminal activation screen with the winter version from the reference images. Keep the exact same camera, framing, 16:9 layout, timing and motion as the source video: the mouse cursor moves along exactly the same path at the same speed. Nothing else moves, zooms or shifts.
+The winter screen must be visible from the very FIRST frame to the LAST frame. NO transition, NO morphing, NO gradual change, NO fade from the old screen. The old "Мёртвая рука" terminal, desk, ashtray and old skins must never appear in any frame. Use the source video ONLY for camera, timing and mouse cursor motion.
 
-SCENE: replace the old desk with the winter desk from refs 1 and 2: frost-covered black terminal case with orange latch and a round white sticker with an ice snow-leopard paw print (ref 4), hot cocoa mugs with marshmallows, tangerines, fir branches with red berries, red knitted scarf, gift box, Christmas fairy lights, frosted AK magazine, pistol, bullets, snow dust on the wood. Replace the cigarette smoke with soft steam rising from the cocoa mugs, gently blinking fairy lights and slow light snowfall in the upper half.
+Show the winter terminal screen from the reference images for the whole video. Keep the exact same camera, framing, 16:9 layout and timing as the source: the mouse cursor moves along exactly the same path at the same speed. Nothing else moves, zooms or shifts.
 
-UI: keep the CS2 interface pixel-aligned with the source. Copy texts exactly from ref 1: title "Активировать терминал", subtitle "Активировать Неактивный терминал «Ледяная лапа»". Replace each of the 18 item tiles with the matching tile from ref 3 in the same position, with the same rarity bars (blue, purple, pink, red, gold) and the same names. Buttons, dropdown and bottom panel unchanged.
+SCENE: the winter desk from refs 1 and 2: frost-covered black terminal case with orange latch and a round white sticker with an ice snow-leopard paw print (ref 4), hot cocoa mugs with marshmallows, tangerines, fir branches with red berries, red knitted scarf, gift box, Christmas fairy lights, frosted AK magazine, pistol, bullets, snow dust on the wood. Soft steam rising from the cocoa mugs, gently blinking fairy lights, slow light snowfall in the upper half.
 
-STYLE: Counter-Strike 2 Source 2 render, sharp, no blur, no flicker, no warping or morphing of text, stable across all frames.
+UI: CS2 interface pixel-aligned with the source. Texts exactly as in ref 1: title "Активировать терминал", subtitle "Активировать Неактивный терминал «Ледяная лапа»". The 18 item tiles exactly as in ref 3, same positions, rarity bars (blue, purple, pink, red, gold) and names. Buttons, dropdown and bottom panel unchanged.
+
+STYLE: Counter-Strike 2 Source 2 render, sharp, no blur, no flicker, no warping of text, identical static image in every frame except the cursor and small ambient effects.
 ```
 
 ## Additional Instructions (короткая версия, если поле ограничено)
 ```
-Replace the whole terminal screen with the winter version from the references (frosted terminal with ice paw emblem, cocoa, tangerines, fir branches, fairy lights, snow). Keep camera, layout, timing and the exact mouse cursor path from the source. Title: "Активировать Неактивный терминал «Ледяная лапа»". Replace all 18 item tiles with the tiles from ref 3 in the same positions and rarity colors. Steam from cocoa instead of cigarette smoke, light snowfall. Sharp CS2 render, no flicker, no text warping.
+Winter screen from the references must be shown from the FIRST frame to the LAST: no transition, no morphing, no fade, the old terminal never appears. Use the source only for camera, timing and the exact mouse cursor path. Frosted terminal with ice paw emblem, cocoa, tangerines, fir branches, fairy lights, light snow. Title "Активировать Неактивный терминал «Ледяная лапа»". All 18 item tiles exactly as in ref 3. Sharp CS2 render, static image, no flicker, no text warping.
 ```
 
 ## Настройки
