@@ -17,24 +17,24 @@ const R = {
 };
 
 const items = [
-  ['m249', 'M249', 'Северное сияние', 'blue', 'Когда небо над тундрой горит зелёным — пулемёт поёт громче.'],
-  ['m4a4', 'M4A4', 'Изморозь', 'blue', 'Мороз рисует свои узоры на всём, что слишком долго стоит без дела.'],
-  ['ump45', 'UMP-45', 'Снегири', 'blue', 'Красногрудые гости на берёзовых ветках прилетают с первым снегом.'],
-  ['sawedoff', 'Обрез', 'Гжель', 'blue', 'Синий фарфоровый узор — бабушкин сервиз, который лучше не трогать.'],
-  ['fiveseven', 'Five-SeveN', 'Ёлочная игрушка', 'blue', 'Хрупкий снаружи, опасный внутри. Повесить на ёлку не получится.'],
-  ['usps', 'USP-S', 'Умка', 'blue', 'Тихий, как белый медведь на льдине, и такой же беспощадный.'],
-  ['bizon', 'ПП-19 «Бизон»', 'Метель', 'blue', 'В пургу его не видно. Слышно — тоже.'],
-  ['deagle', 'Desert Eagle', 'Ледяной дракон', 'purple', 'Чешуя из вечного льда. Дыхание — минус пятьдесят.'],
-  ['m4a1s', 'M4A1-S', 'Пряничный домик', 'purple', 'Сладкая глазурь и леденцовый глушитель. Не облизывать на морозе.'],
-  ['mp7', 'MP7', 'Снежинка', 'purple', 'Не бывает двух одинаковых снежинок. И двух одинаковых промахов.'],
-  ['galil', 'Автомат «Галиль»', 'Зимний лес', 'purple', 'Полная луна над тайгой — время, когда охотники выходят на тропу.'],
-  ['mp9', 'MP9', 'Йети', 'pink', 'Его никто не видел. Те, кто видел, уже ничего не расскажут.'],
-  ['ak47', 'AK-47', 'Полярный лис', 'pink', 'Песец спит под северным сиянием, но спит он очень чутко.'],
-  ['p250', 'P250', 'Глинтвейн', 'pink', 'Апельсин, корица, бадьян — и немного пороха для согрева.'],
-  ['p90', 'P90', 'Снеговик-бандит', 'pink', 'Морковка вместо носа, очки вместо совести.'],
-  ['awp', 'AWP', 'Снежная королева', 'red', 'Один взгляд — и сердце превращается в лёд. Один выстрел — и раунд окончен.'],
-  ['glock', 'Glock-18', 'Новогодний переполох', 'red', 'Салюты, конфетти и шапка Деда Мороза. Праздник — каждый раунд.'],
-  ['gloves', '★ Спортивные перчатки', 'Северный олень', 'gold', 'Тёплые, как бабушкин свитер. Хват — как у профессионала.'],
+  ['m249', 'M249', 'Northern Lights', 'blue', 'Когда небо над тундрой горит зелёным — пулемёт поёт громче.'],
+  ['m4a4', 'M4A4', 'Candy Cane', 'blue', 'Леденцовые полосы, золотой остролист и снежинка на антабке. Сладко, но кусается.'],
+  ['ump45', 'UMP-45', 'Bullfinch', 'blue', 'Красногрудые гости на берёзовых ветках прилетают с первым снегом.'],
+  ['sawedoff', 'Sawed-Off', 'Gzhel', 'blue', 'Синий фарфоровый узор — бабушкин сервиз, который лучше не трогать.'],
+  ['fiveseven', 'Five-SeveN', 'Tree Ornament', 'blue', 'Хрупкий снаружи, опасный внутри. Повесить на ёлку не получится.'],
+  ['usps', 'USP-S', 'Polar Bear', 'blue', 'Тихий, как белый медведь на льдине, и такой же беспощадный.'],
+  ['bizon', 'PP-Bizon', 'Blizzard', 'blue', 'В пургу его не видно. Слышно — тоже.'],
+  ['deagle', 'Desert Eagle', 'Ice Dragon', 'purple', 'Чешуя из вечного льда. Дыхание — минус пятьдесят.'],
+  ['m4a1s', 'M4A1-S', 'Gingerbread', 'purple', 'Сладкая глазурь и леденцовый глушитель. Не облизывать на морозе.'],
+  ['mp7', 'MP7', 'Snowflake', 'purple', 'Не бывает двух одинаковых снежинок. И двух одинаковых промахов.'],
+  ['galil', 'Galil AR', 'Winter Forest', 'purple', 'Полная луна над тайгой — время, когда охотники выходят на тропу.'],
+  ['mp9', 'MP9', 'Yeti', 'pink', 'Его никто не видел. Те, кто видел, уже ничего не расскажут.'],
+  ['ak47', 'AK-47', 'Polar Feast', 'pink', 'Пряничные домики, огни в окнах и олень у опушки — праздничный ужин начинается.'],
+  ['p250', 'P250', 'Mulled Wine', 'pink', 'Апельсин, корица, бадьян — и немного пороха для согрева.'],
+  ['p90', 'P90', 'Snowman Bandit', 'pink', 'Морковка вместо носа, очки вместо совести.'],
+  ['awp', 'AWP', 'Winter Herald', 'red', 'Она приходит первой — и следом за ней наступает зима.'],
+  ['glock', 'Glock-18', 'New Year Rush', 'red', 'Салюты, конфетти и шапка Деда Мороза. Праздник — каждый раунд.'],
+  ['gloves', '★ Sport Gloves', 'Reindeer', 'gold', 'Тёплые, как бабушкин свитер. Хват — как у профессионала.'],
 ];
 
 const COLLECTION = 'Коллекция «Ледяная лапа»';
@@ -76,7 +76,7 @@ function tile(it) {
     ? goldTile
     : `<img src="${file('thumbs/' + id + '.png')}">`;
   const label = id === 'gloves'
-    ? `<div class="w">&nbsp;</div><div class="s gold">★ Перчатки ★</div>`
+    ? `<div class="w">&nbsp;</div><div class="s gold">★ Gloves ★</div>`
     : `<div class="w">${w}</div><div class="s">${s}</div>`;
   return `<div class="tile"><div class="thumb">${img}</div><div class="bar" style="background:${R[r].c}"></div>${label}</div>`;
 }
@@ -159,10 +159,10 @@ body{width:1600px;height:1000px;overflow:hidden;font-family:'Noto Sans',sans-ser
 </style></head><body>
 <div class="glow"></div>
 <svg class="snow" viewBox="0 0 1600 1000">${Array.from({length:70},(_,i)=>{const x=(i*733)%1600,y=(i*389)%1000,rr=0.8+((i*31)%10)/5;return `<circle cx="${x}" cy="${y}" r="${rr.toFixed(1)}" fill="#fff" opacity=".22"/>`}).join('')}</svg>
-<div class="stage"><img src="${file('crops/' + id + '_cell.png')}"></div>
+<div class="stage"><img src="${file('stage/' + id + '.png')}"></div>
 <div class="bar"></div>
 <div class="info">
-  <div><div class="w">${w}</div><div class="s">«${s}»</div><div class="rar">${R[r].name}</div></div>
+  <div><div class="w">${w}</div><div class="s">${s}</div><div class="rar">${R[r].name}</div></div>
   <div class="right"><div class="col">${COLLECTION}<br><b>Зимний терминал 2026</b></div><div class="fl">«${flavor}»</div></div>
 </div>
 </body></html>`;
@@ -184,7 +184,7 @@ body{width:1600px;height:1000px;overflow:hidden;font-family:'Noto Sans',sans-ser
     await cp.evaluate(() => document.fonts.ready);
     const nm = `${String(n).padStart(2, '0')}_${it[1].replace(/[★«»"\s]+/g, '_').replace(/^_|_$/g, '')}_${it[2].replace(/\s+/g, '_')}`;
     await cp.screenshot({ path: path.join(OUT, 'skins', nm + '.png') });
-    fs.copyFileSync(path.join(ROOT, 'crops', it[0] + '_cell.png'), path.join(OUT, 'skins_clean', nm + '.png'));
+    fs.copyFileSync(path.join(ROOT, 'cut', it[0] + '.png'), path.join(OUT, 'skins_clean', nm + '.png'));
     n++;
   }
   await browser.close();
