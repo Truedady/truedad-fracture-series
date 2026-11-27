@@ -5,8 +5,8 @@
 
 ## 2. Skin Reference Images (4 из 4)
 1. `1_ekran_celikom.png` — весь экран целиком (главный референс)
-2. `2_scena_bez_UI.png` — сцена стола без интерфейса
-3. `3_setka_skinov.png` — нижняя панель с сеткой из 18 предметов
+2. `2_verhniy_ryad_11.png` — верхний ряд из 11 предметов (крупно)
+3. `3_nizhniy_ryad_7.png` — нижний ряд из 7 предметов (крупно)
 4. `4_terminal_krupno.png` — терминал с эмблемой крупным планом
 
 ## Skin Name
@@ -36,3 +36,8 @@ Winter screen from the references must be shown from the FIRST frame to the LAST
 ## Настройки
 - Video Quality: **720p**
 - Number of variations: 2–3, потом выбрать лучший
+
+## Если интерфейс всё равно остался старым
+V2V-модель часто сохраняет надписи и плитки интерфейса. Тогда интерфейс накладывается кодом:
+`python3 tools/composite.py FLOW.mp4 ORIGINAL.mp4 OUT.mp4 tools/layers`
+Сцена берётся из Flow, заголовок и нижняя панель — точно с рендера, курсор — из оригинального видео.
