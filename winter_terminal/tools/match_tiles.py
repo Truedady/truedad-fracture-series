@@ -27,7 +27,7 @@ def geom(alpha):
     return c, ang, length
 
 
-ANG = {'m249': 27, 'mp7': 26, 'deagle': 29}
+ANG = {'m249': 27, 'mp7': 26, 'deagle': 29, 'awp': 21}
 SCL = {'fiveseven': 0.85, 'deagle': 0.86, 'm249': 0.88}
 meta = {}
 for i in ids:
