@@ -5,7 +5,6 @@ import sys, math
 import numpy as np, cv2
 from PIL import Image, ImageFilter, ImageOps
 
-src, O, NAME = sys.argv[1:4]
 W, H = 1350, 745
 
 
@@ -56,19 +55,29 @@ def yaw(c, deg, roll=0.0, f=2.2):
     return im.crop((xs_.min(), ys.min(), xs_.max() + 1, ys.max() + 1))
 
 
-c = Image.open(src).convert('RGBA')
-views = {
-    '1_слева': c,
-    '2_справа': ImageOps.mirror(c),
-    '3_три_четверти_спереди': yaw(c, -38, roll=12),
-    '4_три_четверти_сзади': yaw(c, 38, roll=-6),
-}
-cards = []
-for n, v in views.items():
-    im = card(v); im.save(f'{O}/{NAME}_{n}.png'); cards.append(im)
-sheet = Image.new('RGB', (W * 2 + 14, H * 2 + 14), (200, 200, 200))
-for k, im in enumerate(cards):
-    sheet.paste(im, ((k % 2) * (W + 14), (k // 2) * (H + 14)))
-sheet.save(f'{O}/{NAME}_все_ракурсы.png')
-sheet.resize((sheet.width // 2, sheet.height // 2)).save('insp/views_preview.png')
-print('ok')
+
+def save_views(views, O, NAME):
+    cards = []
+    for n, v in views.items():
+        im = card(v); im.save(f'{O}/{NAME}_{n}.png'); cards.append(im)
+    sheet = Image.new('RGB', (W * 2 + 14, H * 2 + 14), (200, 200, 200))
+    for k, im in enumerate(cards):
+        sheet.paste(im, ((k % 2) * (W + 14), (k // 2) * (H + 14)))
+    sheet.save(f'{O}/{NAME}_все_ракурсы.png')
+    return sheet
+
+
+def standard(src):
+    c = Image.open(src).convert('RGBA')
+    return {
+        '1_слева': c,
+        '2_справа': ImageOps.mirror(c),
+        '3_три_четверти_спереди': yaw(c, -38, roll=12),
+        '4_три_четверти_сзади': yaw(c, 38, roll=-6),
+    }
+
+
+if __name__ == '__main__':
+    src, O, NAME = sys.argv[1:4]
+    save_views(standard(src), O, NAME).resize((W + 7, H + 7)).save('insp/views_preview.png')
+    print('ok')
