@@ -4,14 +4,15 @@ import sys, subprocess
 import numpy as np, cv2
 
 src, out = sys.argv[1], sys.argv[2]
-preview = len(sys.argv) > 3
+preview = 'preview' in sys.argv
 fr = np.load('insp/frames.npy')
 masks = np.load('insp/masks.npy')
 Hs = np.load('insp/H.npy')
 plate = cv2.imread('insp/plate.png')
 T, H, W, _ = fr.shape
 
-gun = cv2.imread('cut/m249.png', cv2.IMREAD_UNCHANGED)  # BGRA
+GUN = sys.argv[3] if len(sys.argv) > 3 and not sys.argv[3] == 'preview' else 'cut/m249.png'
+gun = cv2.imread(GUN, cv2.IMREAD_UNCHANGED)  # BGRA
 gh, gw = gun.shape[:2]
 
 # --- colour grade: match the AWP's look in the scene vs its studio source
@@ -31,10 +32,11 @@ g = gun[..., :3].astype(np.float32) * ratio
 gun = np.dstack([np.clip(g, 0, 255).astype(np.uint8), gun[..., 3]])
 
 # --- placement of the cutout on the frame-0 plane
-TARGET_W = 1060
+import os
+TARGET_W = int(os.environ.get('TW', 1060))
 s = TARGET_W / gw
 x0 = 896 - TARGET_W / 2
-y0 = 438
+y0 = int(os.environ.get('Y0', 438))
 P = np.array([[s, 0, x0], [0, s, y0], [0, 0, 1]], np.float64)
 
 if preview:
