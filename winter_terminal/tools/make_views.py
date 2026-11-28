@@ -60,8 +60,8 @@ c = Image.open(src).convert('RGBA')
 views = {
     '1_слева': c,
     '2_справа': ImageOps.mirror(c),
-    '3_три_четверти_спереди': yaw(c, 38, roll=12),
-    '4_три_четверти_сзади': yaw(c, -38, roll=-6),
+    '3_три_четверти_спереди': yaw(c, -38, roll=12),
+    '4_три_четверти_сзади': yaw(c, 38, roll=-6),
 }
 cards = []
 for n, v in views.items():
