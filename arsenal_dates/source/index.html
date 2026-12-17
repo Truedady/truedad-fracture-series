@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#06080d}
+body{font-family:'Rubik',sans-serif;color:#eef2f8;position:relative}
+#bg{position:absolute;inset:0}
+.abs{position:absolute;will-change:transform,opacity}
+.h{font-family:'Russo One',sans-serif;letter-spacing:1px}
+/* calendar */
+.card{position:absolute;left:0;top:0;width:600px;height:546px;border-radius:26px;
+  background:linear-gradient(160deg,#182132 0%,#0f1522 70%);border:1px solid rgba(255,255,255,.09);
+  box-shadow:0 30px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);transform-origin:300px 273px}
+.card .head{position:absolute;left:32px;top:28px;right:32px;height:70px;display:flex;align-items:baseline;justify-content:space-between}
+.card .month{font-family:'Russo One';font-size:46px;letter-spacing:2px}
+.card .year{font-size:30px;font-weight:500;color:#8b97ab}
+.card .wd{position:absolute;top:122px;font-size:20px;font-weight:700;color:#7d889b;text-align:center;width:76.57px}
+.card .wd.we{color:#d36a6a}
+.cell{position:absolute;width:68px;height:62px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-size:28px;font-weight:500;color:#c9d2e0}
+.cell.we{color:#c98585}
+.cell .fill{position:absolute;inset:0;border-radius:14px;opacity:0}
+.cell span{position:relative}
+.card svg{position:absolute;left:0;top:0;overflow:visible}
+.chip{font-family:'Russo One';font-size:22px;padding:6px 14px;border-radius:10px;white-space:nowrap}
+/* info rows */
+.row{position:absolute;left:1060px;width:760px;display:flex;gap:26px;align-items:center}
+.row .bar{width:10px;height:96px;border-radius:6px}
+.row .t1{font-family:'Russo One';font-size:46px;letter-spacing:1px}
+.row .t2{font-size:32px;color:#b9c3d3;margin-top:6px}
+.title{left:0;right:0;top:54px;text-align:center;font-family:'Russo One';font-size:40px;letter-spacing:6px;color:#9fb0c8}
+.title b{color:#ff9d2a;font-weight:400}
+</style></head><body>
+<canvas id="bg" width="1920" height="1080"></canvas>
+
+<!-- HOOK -->
+<div id="hook" class="abs" style="left:0;right:0;top:390px;text-align:center">
+  <div id="hk1" style="font-size:40px;font-weight:500;color:#9fb0c8;letter-spacing:8px">КСТАТИ…</div>
+  <div id="hk2" class="h" style="font-size:118px;margin-top:18px;line-height:1"></div>
+  <div id="hkline" style="height:8px;margin:26px auto 0;background:linear-gradient(90deg,#ff9d2a,#ffd34d);border-radius:4px;width:0"></div>
+</div>
+
+<div id="title" class="abs title"></div>
+
+<div id="julCard" class="card"></div>
+<div id="janCard" class="card"></div>
+
+<div id="r1" class="row" style="top:300px"><div class="bar" style="background:#ff9d2a"></div><div><div class="t1">ПН · 6 ИЮЛЯ</div><div class="t2">Конец 4-го сезона Premier</div></div></div>
+<div id="r2" class="row" style="top:470px"><div class="bar" style="background:#41d18a"></div><div><div class="t1">СР · 8 ИЮЛЯ</div><div class="t2">Старт 5-го сезона Premier</div></div></div>
+<div id="r3" class="row" style="top:640px"><div class="bar" style="background:#ffd34d"></div><div><div class="t1" style="color:#ffd34d">★ ОБНОВЛЕНИЕ АРСЕНАЛА</div><div class="t2">В тот же день, вместе с новым сезоном</div></div></div>
+
+<svg id="links" class="abs" width="1920" height="1080" style="left:0;top:0;overflow:visible"></svg>
+<div id="stamp" class="abs h" style="font-size:52px;color:#ff9d2a;border:5px solid #ff9d2a;border-radius:14px;padding:8px 26px;background:rgba(10,12,18,.85);white-space:nowrap"></div>
+<div id="q13" class="abs h" style="font-size:44px;white-space:nowrap;text-align:center"></div>
+
+<!-- FINALE -->
+<div id="f1" class="abs h" style="left:0;right:0;top:300px;text-align:center;font-size:64px"></div>
+<div id="f2" class="abs" style="left:0;right:0;top:400px;text-align:center;font-size:34px;color:#b9c3d3"></div>
+<div id="f3" class="abs h" style="left:0;right:0;top:520px;text-align:center;font-size:96px;line-height:1.05"></div>
+<div id="f4" class="abs h" style="left:0;right:0;top:760px;text-align:center;font-size:56px;color:#cfd8e6"></div>
+<svg id="stars" class="abs" width="1920" height="1080" style="left:0;top:0;overflow:visible"></svg>
+
+<script>
+const W=1920,H=1080;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const P=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const lerp=(a,b,x)=>a+(b-a)*x;
+const $=id=>document.getElementById(id);
+
+// ---------- calendars
+const CW=76.57, CH=72, GX=32, GY=160;
+function buildCard(el, month, year, offset, days){
+  let h=`<div class="head"><div class="month">${month}</div><div class="year">${year}</div></div>`;
+  ['ПН','ВТ','СР','ЧТ','ПТ','СБ','ВС'].forEach((d,i)=>h+=`<div class="wd ${i>4?'we':''}" style="left:${GX+i*CW}px">${d}</div>`);
+  for(let d=1;d<=days;d++){const idx=offset+d-1,c=idx%7,r=Math.floor(idx/7);
+    h+=`<div class="cell ${c>4?'we':''}" id="${el.id}_${d}" style="left:${GX+c*CW+4.3}px;top:${GY+r*CH+5}px"><div class="fill"></div><span>${d}</span></div>`;}
+  h+=`<svg width="600" height="546"></svg>`;
+  el.innerHTML=h;
+}
+buildCard($('julCard'),'ИЮЛЬ',2026,2,31);
+buildCard($('janCard'),'ЯНВАРЬ',2027,4,31);
+function cellPos(offset,d){const idx=offset+d-1;return [GX+(idx%7)*CW+CW/2, GY+Math.floor(idx/7)*CH+CH/2];}
+const OFF={julCard:2,janCard:4};
+// arcs + marker inside cards
+function cardSvg(id){return $(id).querySelector('svg');}
+function arcPath(id,a,b){const [x1,y1]=cellPos(OFF[id],a),[x2,y2]=cellPos(OFF[id],b);
+  return `M${x1+6},${y1-30} Q${(x1+x2)/2},${y1-78} ${x2-6},${y2-30}`;}
+for(const [id,a,b] of [['julCard',6,8],['janCard',11,13]]){
+  const s=cardSvg(id); const [x1,y1]=cellPos(OFF[id],a),[x2]=cellPos(OFF[id],b);
+  s.innerHTML=`<path class="arc" d="${arcPath(id,a,b)}" fill="none" stroke="#e8eef8" stroke-width="4" stroke-linecap="round" stroke-dasharray="400" stroke-dashoffset="400"/>
+  <path class="head" d="M0,-9 L14,0 L0,9 Z" fill="#e8eef8" opacity="0"/>
+  <g class="lbl" opacity="0"><rect x="${(x1+x2)/2-58}" y="${y1-104}" width="116" height="38" rx="10" fill="#e8eef8"/>
+  <text x="${(x1+x2)/2}" y="${y1-77}" text-anchor="middle" font-family="Russo One" font-size="22" fill="#0d121c">+2 ДНЯ</text></g>`;
+}
+{ // hand-drawn marker around Jan 13
+  const [x,y]=cellPos(4,13); const s=cardSvg('janCard');
+  const pts=[];for(let i=0;i<=72;i++){const a=-2.2+i/72*Math.PI*2.25;const rx=50+3*Math.sin(i*.4),ry=42+3*Math.cos(i*.3);pts.push(`${(x+rx*Math.cos(a)).toFixed(1)},${(y+ry*Math.sin(a)).toFixed(1)}`)}
+  s.insertAdjacentHTML('beforeend',`<polyline id="marker" points="${pts.join(' ')}" fill="none" stroke="#ff4d5e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1000" stroke-dashoffset="1000" style="filter:drop-shadow(0 0 10px rgba(255,77,94,.6))"/>`);
+}
+function placeCard(id,cx,cy,s,op,ry=0){const e=$(id);e.style.transform=`translate(${cx-300}px,${cy-273}px) perspective(1400px) rotateY(${ry}deg) scale(${s})`;e.style.opacity=op;}
+function gpos(cx,cy,s,lx,ly){return [cx+s*(lx-300), cy+s*(ly-273)];}
+function hilite(id,d,t0,color){const c=$(id+'_'+d), p=eo(P(T,t0,t0+.35)), k=back(P(T,t0,t0+.45));
+  c.querySelector('.fill').style.cssText=`opacity:${p};background:${color};box-shadow:0 0 ${30*p}px ${color}`;
+  c.style.transform=`scale(${1+0.18*k*(1-P(T,t0+.45,t0+.8))+0.06*p})`; c.style.color=p>.5?'#0b0f17':''; c.style.fontWeight=p>.5?800:500;}
+function arc(id,t0,dur=.7){const s=cardSvg(id),p=eio(P(T,t0,t0+dur));
+  s.querySelector('.arc').setAttribute('stroke-dashoffset',400*(1-p));
+  const path=s.querySelector('.arc'),L=path.getTotalLength(),pt=path.getPointAtLength(L*Math.max(p,.001)),pt2=path.getPointAtLength(Math.max(0,L*p-2));
+  const ang=Math.atan2(pt.y-pt2.y,pt.x-pt2.x)*180/Math.PI;
+  const hd=s.querySelector('.head');hd.setAttribute('transform',`translate(${pt.x},${pt.y}) rotate(${ang})`);hd.setAttribute('opacity',p>0.02?1:0);
+  const lb=s.querySelector('.lbl');lb.setAttribute('opacity',eo(P(T,t0+dur*.6,t0+dur+.2)));}
+
+// ---------- hook letters
+const HOOK='ИНТЕРЕСНОЕ СОВПАДЕНИЕ';
+$('hk2').innerHTML=[...HOOK].map(c=>`<span style="display:inline-block">${c===' '?'&nbsp;':c}</span>`).join('');
+const hkSpans=[...$('hk2').children];
+
+// ---------- background
+const bg=$('bg').getContext('2d');
+const rnd=(i)=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+function drawBg(t){
+  const g=bg.createRadialGradient(960,480,80,960,540,1150);g.addColorStop(0,'#141b29');g.addColorStop(.55,'#0a0e16');g.addColorStop(1,'#040507');
+  bg.fillStyle=g;bg.fillRect(0,0,W,H);
+  // perspective grid floor
+  bg.save();bg.globalAlpha=.10;bg.strokeStyle='#7fa2d6';bg.lineWidth=1;
+  const off=(t*40)%80;
+  for(let y=0;y<14;y++){const yy=700+Math.pow((y*80+off)/1120,2)*520; bg.beginPath();bg.moveTo(0,yy);bg.lineTo(W,yy);bg.stroke();}
+  for(let x=-12;x<=12;x++){bg.beginPath();bg.moveTo(960+x*30,700);bg.lineTo(960+x*260,1080);bg.stroke();}
+  bg.restore();
+  // drifting particles (snow/dust)
+  for(let i=0;i<90;i++){const sp=10+rnd(i)*25,x=(rnd(i+1)*W+Math.sin(t*.5+i)*20)%W,y=(rnd(i+2)*H+t*sp)%H;
+    bg.fillStyle=`rgba(200,220,255,${.10+rnd(i+3)*.25})`;bg.beginPath();bg.arc(x,y,.8+rnd(i+4)*1.8,0,7);bg.fill();}
+  // accent glow
+  const gl=bg.createRadialGradient(960,1150,10,960,1150,700);gl.addColorStop(0,'rgba(255,157,42,.18)');gl.addColorStop(1,'rgba(255,157,42,0)');
+  bg.fillStyle=gl;bg.fillRect(0,0,W,H);
+}
+
+// ---------- star svg
+function starPath(cx,cy,r){let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;p+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1)}return p+'Z';}
+
+let T=0;
+window.setTime=function(t){T=t;drawBg(t);
+  // HOOK 0 - 2.55
+  const hin=P(t,0,.4), hout=eio(P(t,2.3,2.65));
+  $('hook').style.opacity=(1-hout);$('hook').style.transform=`scale(${1+hout*.25})`;
+  $('hk1').style.opacity=eo(hin);$('hk1').style.transform=`translateY(${(1-eo(hin))*20}px)`;
+  hkSpans.forEach((s,i)=>{const p=back(P(t,1.0+i*.03,1.35+i*.03));s.style.opacity=clamp(p);s.style.transform=`translateY(${(1-p)*60}px) scale(${.6+.4*clamp(p)})`;
+    s.style.color=i<10?'#ffffff':'#ff9d2a'});
+  $('hkline').style.width=(eio(P(t,1.6,2.2))*900)+'px';
+
+  // TITLE
+  const ti=$('title');
+  if(t<10.3){ti.innerHTML='ЛЕТО · <b>КАК ЭТО БЫЛО</b>';ti.style.opacity=eo(P(t,2.6,3.1))*(1-P(t,10.0,10.3));}
+  else {ti.innerHTML='ЗИМА · <b>ЧТО НАС ЖДЁТ</b>';ti.style.opacity=eo(P(t,10.4,10.9))*(1-P(t,20.8,21.2));}
+
+  // JULY CARD
+  let jx,jy,js,jo,jry=0;
+  const ein=back(P(t,2.6,3.15));
+  jx=640;jy=590;js=.7+.3*ein;jo=clamp(P(t,2.6,2.9));
+  const mv=eio(P(t,10.3,11.0)); jx=lerp(jx,500,mv); js=lerp(js,.82,mv);
+  const fin=eio(P(t,20.9,21.6)); jo*= (1-fin*.95); jy=lerp(jy,lerp(jy,540,1),0); js*= (1-fin*.15);
+  placeCard('julCard',jx,jy,js,jo);
+  // JAN CARD
+  const jin=eio(P(t,10.55,11.35)); const kx=1420,ky=590; let ks=.82*(0.85+.15*jin)*(1-fin*.15);
+  placeCard('janCard',lerp(1700,kx,jin),ky,ks,jin*(1-fin*.95),lerp(-75,0,jin));
+
+  const dim=(id,keep,t0,days=31)=>{const k=eo(P(t,t0,t0+.5));for(let d=1;d<=days;d++){if(keep.includes(d))continue;$(id+'_'+d).style.opacity=1-.62*k;}};
+  dim('julCard',[6,8],2.88); dim('janCard',[11,13],12.34);
+  hilite('julCard',6,2.88,'#ff9d2a'); hilite('julCard',8,7.1,'#41d18a');
+  arc('julCard',6.1,.75);
+  hilite('janCard',11,12.34,'#ff9d2a'); hilite('janCard',13,19.76,'#41d18a');
+  arc('janCard',16.5,.8);
+  $('marker').setAttribute('stroke-dashoffset',1000*(1-eio(P(t,18.9,19.7))));
+
+  // info rows
+  [['r1',4.2],['r2',7.4],['r3',9.14]].forEach(([id,t0])=>{const p=eo(P(t,t0,t0+.45)),o=1-P(t,10.0,10.35);const e=$(id);
+    e.style.opacity=p*o;e.style.transform=`translateX(${(1-p)*80}px)`;});
+  // pulse on arsenal row
+  const ap=P(t,9.14,9.9); $('r3').querySelector('.t1').style.textShadow=`0 0 ${30*Math.sin(ap*Math.PI)}px rgba(255,211,77,.9)`;
+
+  // LINKS between cards: chips in the gap
+  let lk='';
+  const lo=(1-fin);
+  const chip=(y,t0,col,label)=>{const p=back(P(t,t0,t0+.5)),o=clamp(P(t,t0,t0+.25))*lo;if(o<=0)return '';
+    const w=250*clamp(p);return `<g opacity="${o}"><line x1="${960-w/2-70}" y1="${y}" x2="${960-w/2-8}" y2="${y}" stroke="${col}" stroke-width="4" stroke-dasharray="8 8"/>
+    <line x1="${960+w/2+8}" y1="${y}" x2="${960+w/2+70}" y2="${y}" stroke="${col}" stroke-width="4" stroke-dasharray="8 8"/>
+    <path d="M${960-w/2-86},${y} l16,-10 v20z" fill="${col}"/><path d="M${960+w/2+86},${y} l-16,-10 v20z" fill="${col}"/>
+    <rect x="${960-w/2}" y="${y-28}" width="${w}" height="56" rx="14" fill="${col}"/>
+    <text x="960" y="${y+10}" text-anchor="middle" font-family="Russo One" font-size="28" fill="#0b0f17" opacity="${clamp(p)}">${label}</text></g>`;};
+  lk+=chip(560,15.3,'#ff9d2a','ПН  =  ПН');
+  lk+=chip(650,20.0,'#41d18a','СР  =  СР');
+  $('links').innerHTML=lk;
+
+  // stamp "СНОВА ПОНЕДЕЛЬНИК"
+  const sp=P(t,15.3,15.65), so=(1-P(t,16.3,16.7));
+  const st=$('stamp');st.textContent='СНОВА ПОНЕДЕЛЬНИК!';
+  const [sx,sy]=gpos(kx,ky,ks,300,560);
+  st.style.left=(sx-245)+'px';st.style.top=(sy-4)+'px';st.style.fontSize='44px';
+  st.style.opacity=clamp(sp*4)*so;st.style.transform=`rotate(-6deg) scale(${lerp(1.8,1,eo(sp))})`;
+  // Jan 13 caption
+  const q=$('q13');q.innerHTML='СР · 13 ЯНВАРЯ <span style="color:#ff4d5e">— ОТМЕЧАЕМ</span>';
+  const [qx,qy]=gpos(kx,ky,ks,300,560);
+  q.style.left=(qx-330)+'px';q.style.width='660px';q.style.top=(qy+6)+'px';
+  q.style.opacity=eo(P(t,19.9,20.4))*(1-fin);q.style.transform=`translateY(${(1-eo(P(t,19.9,20.4)))*20}px)`;
+
+  // FINALE
+  const f1=$('f1'),f2=$('f2'),f3=$('f3'),f4=$('f4');
+  f1.innerHTML='ЕСЛИ ИЮЛЬСКИЙ РАСКЛАД <span style="color:#ff9d2a">ПОВТОРИТСЯ</span>';
+  const a1=eo(P(t,21.0,21.5)), a1o=1-P(t,24.3,24.6);
+  f1.style.opacity=a1*a1o;f1.style.transform=`translateY(${(1-a1)*30}px)`;
+  f2.innerHTML='<span style="color:#ff9d2a">ПН 11</span> — конец сезона &nbsp;→&nbsp; <span style="color:#41d18a">СР 13</span> — новый сезон <span style="color:#ffd34d">+ Арсенал?</span>';
+  const a2=eo(P(t,22.2,22.7));f2.style.opacity=a2*a1o;f2.style.transform=`translateY(${(1-a2)*20}px)`;
+  f3.innerHTML='НА ЧТО ТРАТИТЬ<br><span style="color:#ffd34d">★ ЗВЁЗДЫ ★</span>';
+  const a3=back(P(t,24.58,25.1)), a3b=eo(P(t,25.55,25.95));
+  f3.style.opacity=clamp(P(t,24.58,24.9));f3.style.transform=`translateY(${-180+(1-clamp(a3))*40}px) scale(${.8+.2*clamp(a3)+0.06*Math.sin(P(t,25.55,26.2)*Math.PI)})`;
+  f3.querySelector('span').style.textShadow=`0 0 ${40*a3b}px rgba(255,211,77,.8)`;
+  f4.innerHTML='…и будут ли они вообще <span style="color:#ff4d5e;font-size:84px">?</span>';
+  const a4=eo(P(t,26.34,26.8));f4.style.opacity=a4;f4.style.transform=`translateY(${-120+(1-a4)*30}px)`;
+  const qm=f4.querySelector('span');qm.style.display='inline-block';qm.style.transform=`scale(${1+.35*Math.sin(P(t,27.7,28.2)*Math.PI)}) rotate(${8*Math.sin(t*6)*P(t,26.8,27.2)}deg)`;
+
+  // star burst
+  let ss='';
+  if(t>25.4){
+    for(let i=0;i<26;i++){
+      const t0=25.55+rnd(i+50)*.35, p=eo(P(t,t0,t0+1.1));
+      if(p<=0)continue;
+      const ang=rnd(i+10)*Math.PI*2, dist=260+rnd(i+20)*560;
+      const cx=960+Math.cos(ang)*dist*p, cy=470+Math.sin(ang)*dist*.62*p;
+      const r=12+rnd(i+30)*22;
+      // after 26.8 the stars flicker / fade: uncertainty
+      const fl=t>26.8? (0.35+0.65*Math.abs(Math.sin(t*7+i))) * (1-0.6*P(t,26.8,28.2)) : 1;
+      ss+=`<path d="${starPath(cx,cy,r*(.6+.4*p))}" fill="#ffd34d" opacity="${(0.9*p)*fl}" transform="rotate(${(t*40+i*30)%360} ${cx} ${cy})" style="filter:drop-shadow(0 0 8px rgba(255,211,77,.7))"/>`;
+    }
+  }
+  $('stars').innerHTML=ss;
+};
+window.setTime(0);
+</script>
+</body></html>
